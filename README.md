@@ -31,7 +31,7 @@ local network using nothing but a QR code. No internet, no servers, no accounts.
 
 ```console
 $ lanbeam send ./holiday.mp4
-lanbeam v0.1.0
+lanbeam v0.3.2
 payload: holiday.mp4 (134217728 bytes)
 url:     http://192.168.1.42:53412/dl/Aq7Fb29Xd0Ke1ZpQ/holiday.mp4
 token:   Aq7Fb29Xd0Ke1ZpQ
@@ -83,12 +83,37 @@ $ lanbeam get 4321                          # receiver
 ✓ saved big.iso — SHA-256 verified
 ```
 
+### Beam text & clipboard
+
+Send a snippet or pipe anything into stdin — the receiver gets a browser page
+with a one-click **Copy** button, or raw text on stdout via `lanbeam get`:
+
+```console
+$ echo "https://example.com/token" | lanbeam send --text   # or: lanbeam send --text
+payload: clipboard.txt [text] (26 bytes)
+
+$ lanbeam get 4321                                         # on the other machine
+── received text ──
+https://example.com/token
+```
+
+### Options
+
+| Flag | Applies to | Effect |
+|---|---|---|
+| `--keep` | `send` | keep serving after the first download |
+| `--pin <PIN>` | `send` | announce a fixed 4-digit PIN |
+| `--text` | `send` | read stdin as text and show a copy page |
+| `--port <PORT>` | `send` | bind a fixed TCP port |
+| `--timeout <SEC>` | `send` / `get` | give up waiting after N seconds |
+| `--out <DIR>` | `receive` | directory for incoming uploads |
+
 ## Installation
 
 ### Cargo (any distro)
 
 ```sh
-cargo install --git https://github.com/Akul1a/lanbeam --tag v0.1.0
+cargo install --git https://github.com/Akul1a/lanbeam --tag v0.3.2
 ```
 
 ### Prebuilt binaries
@@ -116,9 +141,9 @@ sudo make install   # installs to /usr/local/bin
 
 ```sh
 mkdir -p /etc/portage/local/lanbeam
-cp contrib/gentoo/lanbeam-0.1.0.ebuild /etc/portage/local/lanbeam/
-cd /etc/portage/local/lanbeam && ebuild lanbeam-0.1.0.ebuild manifest
-sudo emerge --ask =lanbeam-0.1.0
+cp contrib/gentoo/lanbeam-0.3.2.ebuild /etc/portage/local/lanbeam/
+cd /etc/portage/local/lanbeam && ebuild lanbeam-0.3.2.ebuild manifest
+sudo emerge --ask =lanbeam-0.3.2
 ```
 
 ### Arch / AUR

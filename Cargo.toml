@@ -1,6 +1,6 @@
 [package]
 name = "lanbeam"
-version = "0.3.0"
+version = "0.3.2"
 edition = "2021"
 rust-version = "1.74"
 description = "Zero-config CLI tool to beam files, folders, and clipboard across LAN via QR code and P2P discovery"

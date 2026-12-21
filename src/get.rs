@@ -85,7 +85,7 @@ fn unique_path(path: &Path) -> PathBuf {
 
 fn build_url(host: IpAddr, announcement: &Announcement) -> String {
     format!(
-        "http://{host}:{}/dl/{}/{}",
+        "http://{host}:{}/raw/{}/{}",
         announcement.http_port,
         announcement.token,
         percent_encode(&announcement.file_name)
@@ -120,7 +120,7 @@ mod tests {
             checksum: String::new(),
         };
         let url = build_url(IpAddr::V4(Ipv4Addr::new(10, 0, 0, 5)), &announcement);
-        assert_eq!(url, "http://10.0.0.5:8080/dl/tok/my%20file.txt");
+        assert_eq!(url, "http://10.0.0.5:8080/raw/tok/my%20file.txt");
     }
 
     #[test]

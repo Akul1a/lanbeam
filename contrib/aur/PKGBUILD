@@ -1,6 +1,6 @@
 # Maintainer: Akul1a <Akul1a@users.noreply.github.com>
 pkgname=lanbeam-bin
-pkgver=0.1.0
+pkgver=0.3.2
 pkgrel=1
 pkgdesc="Zero-config encrypted LAN file & clipboard beam"
 arch=('x86_64' 'aarch64')

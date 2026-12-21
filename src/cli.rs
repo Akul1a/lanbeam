@@ -8,15 +8,24 @@ use clap::{Parser, Subcommand};
 pub enum Command {
     /// Serve a file or folder once and print a QR code to fetch it.
     Send {
-        /// File or directory to beam to the other device.
+        /// File or directory to beam; omit (or pipe) to read from stdin.
         #[arg(value_name = "PATH")]
-        path: PathBuf,
+        path: Option<PathBuf>,
         /// Keep serving after the first successful download.
         #[arg(long)]
         keep: bool,
         /// Announce a fixed 4-digit PIN instead of a random one.
         #[arg(long, value_name = "PIN")]
         pin: Option<String>,
+        /// Treat stdin as text and serve a copy-to-clipboard page.
+        #[arg(long = "text", conflicts_with = "path")]
+        text: bool,
+        /// Stop waiting for a download after this many seconds.
+        #[arg(long, value_name = "SEC")]
+        timeout: Option<u64>,
+        /// Bind the HTTP server to a fixed port instead of a random one.
+        #[arg(long, value_name = "PORT")]
+        port: Option<u16>,
     },
     /// Receive files from a phone or PC via a drag-and-drop web page.
     Receive {

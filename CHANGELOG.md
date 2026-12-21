@@ -6,6 +6,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-21
+
+### Added
+
+- `lanbeam send --text` and stdin piping (`echo ... | lanbeam send`): text is
+  served through a dark browser page with a one-click **Copy** button.
+- `lanbeam get` prints received text straight to stdout (switches to raw mode
+  for text payloads and verifies SHA-256).
+- `--timeout <SEC>` on `send` (stop waiting for a download) and `get`
+  (stop discovery/download).
+- `--port <PORT>` to bind the sender to a fixed TCP port.
+
+### Changed
+
+- `send` now accepts an optional path; with no path it reads stdin.
+
 ## [0.3.0] - 2026-12-21
 
 ### Added
@@ -42,7 +58,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Gentoo ebuild and AUR PKGBUILD packaging.
 - GitHub Actions release workflow (musl static builds for x86_64/aarch64, `.deb`, `.rpm`).
 
-[Unreleased]: https://github.com/Akul1a/lanbeam/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/Akul1a/lanbeam/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/Akul1a/lanbeam/releases/tag/v0.3.2
 [0.3.0]: https://github.com/Akul1a/lanbeam/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Akul1a/lanbeam/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Akul1a/lanbeam/releases/tag/v0.1.0
