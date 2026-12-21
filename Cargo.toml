@@ -1,0 +1,32 @@
+[package]
+name = "lanbeam"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Zero-config CLI tool to beam files, folders, and clipboard across LAN via QR code and P2P discovery"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/Akul1a/lanbeam"
+homepage = "https://github.com/Akul1a/lanbeam"
+keywords = ["lan", "file-transfer", "qrcode", "p2p", "cli"]
+categories = ["command-line-utilities", "network-programming"]
+
+[[bin]]
+name = "lanbeam"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+colored = "2"
+qrcode = { version = "0.14", default-features = false }
+sha2 = "0.10"
+rand = "0.8"
+tar = "0.4"
+flate2 = "1"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
+panic = "abort"
+opt-level = 3

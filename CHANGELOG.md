@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-21
+
+### Added
+
+- `lanbeam send <PATH>` — serve a single file over a one-shot HTTP server.
+- Random URL token embedded in the download path so only the QR holder can fetch.
+- Compact Unicode QR code rendered straight in the terminal.
+- Local IPv4 auto-detection for building the scannable URL.
+- `--keep` flag to keep serving after the first successful download.
+- MIT license, contributing guide, issue/PR templates, Makefile, `install.sh`.
+- Gentoo ebuild and AUR PKGBUILD packaging.
+- GitHub Actions release workflow (musl static builds for x86_64/aarch64, `.deb`, `.rpm`).
+
+[Unreleased]: https://github.com/Akul1a/lanbeam/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Akul1a/lanbeam/releases/tag/v0.1.0

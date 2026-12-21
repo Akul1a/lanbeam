@@ -1,0 +1,71 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-musl, aarch64-unknown-linux-musl
+
+      - name: Cache cargo registry & build
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install cross and packaging tools
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cross, cargo-deb, cargo-generate-rpm
+
+      - name: Run tests
+        run: cargo test --locked
+
+      - name: Build static binaries & tarballs (musl)
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p dist
+          for TARGET in x86_64-unknown-linux-musl aarch64-unknown-linux-musl; do
+            echo "::group::cross build ${TARGET}"
+            cross build --release --locked --target "${TARGET}"
+            echo "::endgroup::"
+            NAME="lanbeam-${VERSION}-${TARGET}"
+            STAGE="dist/${NAME}"
+            mkdir -p "${STAGE}"
+            cp "target/${TARGET}/release/lanbeam" "${STAGE}/"
+            cp README.md LICENSE "${STAGE}/"
+            tar -C "${STAGE}" -czf "dist/${NAME}.tar.gz" .
+          done
+
+      - name: Build .deb and .rpm packages
+        run: |
+          set -euo pipefail
+          cargo build --release --locked
+          cargo deb --no-build --no-strip
+          cargo generate-rpm
+          cp target/debian/*.deb dist/
+          cp target/generate-rpm/*.rpm dist/
+
+      - name: Publish release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.tar.gz
+            dist/*.deb
+            dist/*.rpm
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

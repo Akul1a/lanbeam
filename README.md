@@ -1,0 +1,116 @@
+# lanbeam
+
+[![Release](https://img.shields.io/github/v/release/Akul1a/lanbeam?sort=semver)](https://github.com/Akul1a/lanbeam/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/Akul1a/lanbeam/release.yml?branch=main&label=build)](https://github.com/Akul1a/lanbeam/actions)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/rust-1.74%2B-orange.svg)](https://www.rust-lang.org/)
+[![Platform](https://img.shields.io/badge/platform-linux-lightgrey.svg)](#installation)
+
+**lanbeam** — Zero-Config Encrypted LAN File & Clipboard Beam.
+A blazing-fast peer-to-peer tool to move files, folders, and text across your
+local network using nothing but a QR code. No internet, no servers, no accounts.
+
+```
+   ┌──────────────┐        Wi-Fi / LAN        ┌──────────────┐
+   │  your laptop │  ──────  QR + HTTP  ─────▶ │ phone / PC    │
+   │ lanbeam send │                           │  scan → grab  │
+   └──────────────┘                           └──────────────┘
+       one-shot HTTP server with a random token in the URL,
+       encoded as a compact Unicode QR code in your terminal.
+```
+
+## Features
+
+- 🔒 **Encrypted, tokenised URLs** — a random token guards every download.
+- 📱 **Scan and go** — a compact Unicode QR code renders in any terminal.
+- ⚡ **Zero configuration** — no accounts, no daemons, no cloud.
+- 🛰️ **Works offline** — pure LAN traffic over `std::net`.
+- 🦀 **Small static binary** — `lto`, `strip`, `codegen-units=1`, `panic=abort`.
+
+## Usage
+
+```console
+$ lanbeam send ./holiday.mp4
+lanbeam v0.1.0
+payload: holiday.mp4 (134217728 bytes)
+url:     http://192.168.1.42:53412/dl/Aq7Fb29Xd0Ke1ZpQ/holiday.mp4
+token:   Aq7Fb29Xd0Ke1ZpQ
+
+  Scan to download:
+  ▐▛███▜▌ ...
+
+◉ listening on 0.0.0.0:53412 — waiting for a download…
+```
+
+Scan the QR with your phone, open the link in any browser, and the file will
+download. The server shuts down automatically after a single transfer; pass
+`--keep` to keep it alive for more downloads.
+
+## Installation
+
+### Cargo (any distro)
+
+```sh
+cargo install --git https://github.com/Akul1a/lanbeam --tag v0.1.0
+```
+
+### Prebuilt binaries
+
+Grab a static binary or package from the
+[releases page](https://github.com/Akul1a/lanbeam/releases):
+
+| Artifact | Target |
+|---|---|
+| `lanbeam-*-x86_64-unknown-linux-musl.tar.gz` | static x86_64 |
+| `lanbeam-*-aarch64-unknown-linux-musl.tar.gz` | static aarch64 |
+| `lanbeam_*_amd64.deb` / `*_arm64.deb` | Debian / Ubuntu |
+| `lanbeam-*.x86_64.rpm` / `*.aarch64.rpm` | Fedora / RHEL / openSUSE |
+
+### From source
+
+```sh
+git clone https://github.com/Akul1a/lanbeam
+cd lanbeam
+make build          # or: cargo build --release
+sudo make install   # installs to /usr/local/bin
+```
+
+### Gentoo
+
+```sh
+mkdir -p /etc/portage/local/lanbeam
+cp contrib/gentoo/lanbeam-0.1.0.ebuild /etc/portage/local/lanbeam/
+cd /etc/portage/local/lanbeam && ebuild lanbeam-0.1.0.ebuild manifest
+sudo emerge --ask =lanbeam-0.1.0
+```
+
+### Arch / AUR
+
+```sh
+cd contrib/aur
+makepkg -si
+```
+
+### Quick install script
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Akul1a/lanbeam/main/install.sh | sh
+```
+
+## How it works
+
+1. `lanbeam send <PATH>` detects your LAN IPv4 address and binds an HTTP
+   listener on a random port.
+2. It generates a random URL token, builds `http://<ip>:<port>/dl/<token>/<name>`,
+   and renders that URL as a QR code.
+3. The receiver scans the code, opens the URL, and streams the payload.
+4. The server verifies the token, sends the file, and exits after one delivery
+   (unless `--keep` is set).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and pull requests are welcome.
+
+## License
+
+MIT © 2026 Akul1a — see [LICENSE](LICENSE).

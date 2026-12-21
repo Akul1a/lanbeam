@@ -1,0 +1,21 @@
+# Maintainer: Akul1a <Akul1a@users.noreply.github.com>
+pkgname=lanbeam-bin
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Zero-config encrypted LAN file & clipboard beam"
+arch=('x86_64' 'aarch64')
+url="https://github.com/Akul1a/lanbeam"
+license=('MIT')
+provides=('lanbeam')
+conflicts=('lanbeam')
+options=('!strip')
+source_x86_64=("${url}/releases/download/v${pkgver}/lanbeam-${pkgver}-x86_64-unknown-linux-musl.tar.gz")
+source_aarch64=("${url}/releases/download/v${pkgver}/lanbeam-${pkgver}-aarch64-unknown-linux-musl.tar.gz")
+sha256sums_x86_64=('SKIP')
+sha256sums_aarch64=('SKIP')
+
+package() {
+	install -Dm0755 "${srcdir}/lanbeam" "${pkgdir}/usr/bin/lanbeam"
+	install -Dm0644 "${srcdir}/README.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+	install -Dm0644 "${srcdir}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
