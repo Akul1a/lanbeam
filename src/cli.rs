@@ -1,4 +1,4 @@
-//! Command-line interface definition (v0.1.0: single `send` command).
+//! Command-line interface definition.
 
 use std::path::PathBuf;
 
@@ -6,14 +6,20 @@ use clap::{Parser, Subcommand};
 
 #[derive(Debug, Subcommand)]
 pub enum Command {
-    /// Serve a file once and print a QR code to fetch it.
+    /// Serve a file or folder once and print a QR code to fetch it.
     Send {
-        /// File to beam to the other device.
+        /// File or directory to beam to the other device.
         #[arg(value_name = "PATH")]
         path: PathBuf,
         /// Keep serving after the first successful download.
         #[arg(long)]
         keep: bool,
+    },
+    /// Receive files from a phone or PC via a drag-and-drop web page.
+    Receive {
+        /// Directory where uploaded files are saved.
+        #[arg(short, long, value_name = "DIR", default_value = ".")]
+        out: PathBuf,
     },
 }
 

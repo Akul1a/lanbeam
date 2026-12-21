@@ -46,6 +46,26 @@ Scan the QR with your phone, open the link in any browser, and the file will
 download. The server shuts down automatically after a single transfer; pass
 `--keep` to keep it alive for more downloads.
 
+Sending a whole folder works the same way — lanbeam streams it into a
+`.tar.gz` on the fly:
+
+```console
+$ lanbeam send ./photos/
+payload: photos.tar.gz (52428800 bytes)
+```
+
+### Receiving from a phone
+
+Run `lanbeam receive` to open a dark, drag-and-drop upload page. Drop files
+from your phone's browser and they land straight in your chosen directory:
+
+```console
+$ lanbeam receive --out ~/Downloads
+saving uploads to: /home/you/Downloads
+open this in a browser: http://192.168.1.42:40123
+✓ received beach.jpg (2481233 bytes)
+```
+
 ## Installation
 
 ### Cargo (any distro)

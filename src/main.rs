@@ -9,6 +9,7 @@ mod client;
 mod crypto;
 mod error;
 mod qr;
+mod receive;
 mod server;
 
 use std::process::ExitCode;
@@ -31,5 +32,6 @@ fn run() -> Result<()> {
     let cli = Cli::parse_args();
     match cli.command {
         Command::Send { path, keep } => server::serve(ServerConfig { path, keep }),
+        Command::Receive { out } => receive::run(&out, 0),
     }
 }

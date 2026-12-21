@@ -6,6 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+
+### Added
+
+- `lanbeam receive` — a dark, drag-and-drop web page to send files from a
+  phone or PC to the machine running lanbeam, straight over the LAN.
+- Folder support in `lanbeam send <DIR>`: directories are streamed into a
+  temporary `.tar.gz` on the fly and served like a single file.
+- Upload progress bar and per-file status on the receive page.
+- Filename sanitisation on the receive path to prevent path traversal.
+
 ## [0.1.0] - 2026-12-21
 
 ### Added
@@ -19,5 +30,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Gentoo ebuild and AUR PKGBUILD packaging.
 - GitHub Actions release workflow (musl static builds for x86_64/aarch64, `.deb`, `.rpm`).
 
-[Unreleased]: https://github.com/Akul1a/lanbeam/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Akul1a/lanbeam/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Akul1a/lanbeam/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Akul1a/lanbeam/releases/tag/v0.1.0
