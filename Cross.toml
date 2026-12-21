@@ -1,0 +1,13 @@
+# Pin cross to the current prebuilt images.
+#
+# The default images cross selects (0.2.x, built in 2023) ship a libc that is
+# too old for modern Rust build scripts, which fails with errors such as
+# "weak version `GLIBC_2.30' not found". The rolling `main` images are rebuilt
+# continuously and carry a recent glibc, so the toolchain works on GitHub's
+# current Ubuntu runners.
+
+[target.x86_64-unknown-linux-musl]
+image = "ghcr.io/cross-rs/x86_64-unknown-linux-musl:main"
+
+[target.aarch64-unknown-linux-musl]
+image = "ghcr.io/cross-rs/aarch64-unknown-linux-musl:main"
