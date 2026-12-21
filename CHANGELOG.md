@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-21
+
+### Added
+
+- `lanbeam get <CODE>` — UDP LAN discovery by a short 4-digit PIN.
+- `lanbeam send --pin <PIN>` — announce a fixed PIN instead of a random one.
+- Send now broadcasts the PIN, HTTP port, file name, token, and SHA-256 over
+  the multicast group so other machines can find it automatically.
+- Downloads show a live progress bar and are verified against the sender's
+  SHA-256 before being kept.
+- `get` never overwrites an existing file: it downloads to `name.1.ext` etc.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added
@@ -30,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Gentoo ebuild and AUR PKGBUILD packaging.
 - GitHub Actions release workflow (musl static builds for x86_64/aarch64, `.deb`, `.rpm`).
 
-[Unreleased]: https://github.com/Akul1a/lanbeam/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Akul1a/lanbeam/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/Akul1a/lanbeam/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Akul1a/lanbeam/releases/tag/v0.2.0
 [0.1.0]: https://github.com/Akul1a/lanbeam/releases/tag/v0.1.0

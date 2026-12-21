@@ -7,7 +7,9 @@
 mod cli;
 mod client;
 mod crypto;
+mod discovery;
 mod error;
+mod get;
 mod qr;
 mod receive;
 mod server;
@@ -31,7 +33,14 @@ fn main() -> ExitCode {
 fn run() -> Result<()> {
     let cli = Cli::parse_args();
     match cli.command {
-        Command::Send { path, keep } => server::serve(ServerConfig { path, keep }),
+        Command::Send { path, keep, pin } => {
+            let pin = match pin {
+                Some(code) => Some(crypto::parse_pin(&code)?),
+                None => None,
+            };
+            server::serve(ServerConfig { path, keep, pin })
+        }
         Command::Receive { out } => receive::run(&out, 0),
+        Command::Get { code, timeout } => get::run(&code, timeout),
     }
 }

@@ -4,6 +4,8 @@ use std::fs::{self, File};
 use std::io::{BufRead, BufReader, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
+use std::thread;
+use std::time::{Duration, Instant};
 
 use colored::Colorize;
 
@@ -13,6 +15,8 @@ use crate::error::{Error, Result};
 pub struct ServerConfig {
     pub path: PathBuf,
     pub keep: bool,
+    /// Optional fixed PIN; a random one is generated when `None`.
+    pub pin: Option<u16>,
 }
 
 /// Bring up an HTTP listener and serve `path` (file or folder).
@@ -33,6 +37,14 @@ pub fn serve(config: ServerConfig) -> Result<()> {
     let port = listener.local_addr()?.port();
     let token = crypto::generate_token(16);
     let url = crate::client::download_url(port, &token, &file_name);
+    let pin = config.pin.unwrap_or_else(crate::discovery::generate_pin);
+    let checksum = crypto::sha256_reader(BufReader::new(File::open(&payload_path)?))?;
+    let kind = if metadata.is_file() && payload_path.extension().map(|e| e == "gz").unwrap_or(false)
+    {
+        "folder"
+    } else {
+        "file"
+    };
 
     println!(
         "{} {}",
@@ -47,12 +59,35 @@ pub fn serve(config: ServerConfig) -> Result<()> {
     );
     println!("{} {}", "url:    ".bold(), url);
     println!("{} {}", "token:  ".bold(), token);
+    println!(
+        "{} {} {}",
+        "pin:    ".bold(),
+        format!("{pin:04}").bright_yellow().bold(),
+        "(lanbeam get <PIN> from another machine)".dimmed()
+    );
+    println!("{} {}", "sha256: ".bold(), checksum);
     crate::qr::render_url(&url)?;
     println!(
         "{} listening on 0.0.0.0:{} — waiting for a download…",
         "◉".cyan(),
         port
     );
+
+    // Announce the PIN on the LAN in the background so `lanbeam get` can find us.
+    let announcement = crate::discovery::Announcement {
+        pin,
+        http_port: port,
+        kind: kind.to_string(),
+        file_name: file_name.clone(),
+        token: token.clone(),
+        checksum: checksum.clone(),
+    };
+    let announce_deadline = Instant::now() + Duration::from_secs(3600);
+    thread::spawn(move || {
+        if let Ok(announcer) = crate::discovery::Announcer::bind() {
+            announcer.announce_until(&announcement, Duration::from_secs(1), announce_deadline);
+        }
+    });
 
     loop {
         let (stream, peer) = listener.accept()?;

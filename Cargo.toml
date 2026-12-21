@@ -1,6 +1,6 @@
 [package]
 name = "lanbeam"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 rust-version = "1.74"
 description = "Zero-config CLI tool to beam files, folders, and clipboard across LAN via QR code and P2P discovery"
@@ -8,6 +8,7 @@ license = "MIT"
 readme = "README.md"
 repository = "https://github.com/Akul1a/lanbeam"
 homepage = "https://github.com/Akul1a/lanbeam"
+authors = ["Akul1a <Akul1a@users.noreply.github.com>"]
 keywords = ["lan", "file-transfer", "qrcode", "p2p", "cli"]
 categories = ["command-line-utilities", "network-programming"]
 
@@ -30,3 +31,23 @@ strip = true
 codegen-units = 1
 panic = "abort"
 opt-level = 3
+
+[package.metadata.deb]
+maintainer = "Akul1a <Akul1a@users.noreply.github.com>"
+copyright = "2026, Akul1a"
+license-file = ["LICENSE", "0"]
+extended-description = "Zero-config encrypted LAN file & clipboard beam. Beam files, folders, and text across your LAN with a QR code — no internet, no servers, no accounts."
+section = "utils"
+priority = "optional"
+assets = [
+    ["target/release/lanbeam", "usr/bin/", "755"],
+    ["README.md", "usr/share/doc/lanbeam/README.md", "644"],
+    ["LICENSE", "usr/share/doc/lanbeam/copyright", "644"],
+]
+
+[package.metadata.generate-rpm]
+assets = [
+    { source = "target/release/lanbeam", dest = "/usr/bin/lanbeam", mode = "755" },
+    { source = "README.md", dest = "/usr/share/doc/lanbeam/README.md", mode = "644" },
+    { source = "LICENSE", dest = "/usr/share/licenses/lanbeam/LICENSE", mode = "644" },
+]

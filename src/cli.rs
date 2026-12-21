@@ -14,12 +14,24 @@ pub enum Command {
         /// Keep serving after the first successful download.
         #[arg(long)]
         keep: bool,
+        /// Announce a fixed 4-digit PIN instead of a random one.
+        #[arg(long, value_name = "PIN")]
+        pin: Option<String>,
     },
     /// Receive files from a phone or PC via a drag-and-drop web page.
     Receive {
         /// Directory where uploaded files are saved.
         #[arg(short, long, value_name = "DIR", default_value = ".")]
         out: PathBuf,
+    },
+    /// Find a sender by its 4-digit PIN on the LAN and download the payload.
+    Get {
+        /// 4-digit PIN announced by `lanbeam send`.
+        #[arg(value_name = "CODE")]
+        code: String,
+        /// Give up discovery/download after this many seconds.
+        #[arg(long, value_name = "SEC", default_value_t = 60)]
+        timeout: u64,
     },
 }
 

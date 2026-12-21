@@ -66,6 +66,23 @@ open this in a browser: http://192.168.1.42:40123
 ✓ received beach.jpg (2481233 bytes)
 ```
 
+### Beam by PIN (no QR needed)
+
+Every `send` also announces a short 4-digit PIN on the LAN. On another machine
+that has lanbeam installed, just type the PIN — discovery, download, and the
+SHA-256 check all happen in one step:
+
+```console
+$ lanbeam send big.iso --pin 4321          # sender
+pin:     4321 (lanbeam get <PIN> from another machine)
+
+$ lanbeam get 4321                          # receiver
+◌ searching the LAN for PIN 4321…
+✓ found sender at 192.168.1.42 — big.iso (file)
+████████████████████████████████ 100% 842.0 MiB/842.0 MiB
+✓ saved big.iso — SHA-256 verified
+```
+
 ## Installation
 
 ### Cargo (any distro)
